@@ -1,0 +1,9 @@
+# Per-mode app copies are throwaway and tracked by their own nested git repos.
+# Keeping them out of the parent repo prevents nested-repo confusion in history.
+lab/*/app/
+
+# Common build artifacts (in case the baseline app is built at the parent level)
+target/
+node_modules/
+dist/
+.DS_Store
