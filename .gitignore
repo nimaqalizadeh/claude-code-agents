@@ -2,6 +2,13 @@
 # Keeping them out of the parent repo prevents nested-repo confusion in history.
 lab/*/app/
 
+# Baseline app is also throwaway (lives directly in 00-baseline/, no app/ subdir).
+# Ignore its generated contents but still track INSTRUCTIONS.md and OBSERVATIONS.md.
+lab/00-baseline/backend/
+lab/00-baseline/frontend/
+lab/00-baseline/HOW-TO-RUN.md
+lab/00-baseline/.git/
+
 # Common build artifacts (in case the baseline app is built at the parent level)
 target/
 node_modules/

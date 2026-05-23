@@ -21,6 +21,9 @@ claude
 **Checkpoint:** record in OBSERVATIONS.md — starting context %, what subagents are visible if you type `/agents`.
 
 ### Step 2 — Paste the build prompt
+
+> **One prompt, one Claude session.** Paste the whole block below into the single `claude` session you opened in Step 1. Claude will create both `backend/` and `frontend/` from it. Do **not** open a second `claude` session for the frontend — that's not what this mode is about. (The two terminals appear later, in Step 3, only to *run* the two services side by side after Claude has built them.)
+
 ```
 Create a minimal todo app.
 
@@ -39,12 +42,15 @@ Keep both as small as possible.
 **Checkpoint:** paste in OBSERVATIONS.md — file count created, end-of-session context %.
 
 ### Step 3 — Verify both halves run
-Terminal A:
+
+> Open **two new shell terminals** (separate from your Claude session — you can leave Claude open in its own terminal). The two commands below are long-running dev servers; they each need their own terminal.
+
+Terminal A (new shell, in `lab/00-baseline/`):
 ```
 cd backend && cargo run
 ```
 
-Terminal B:
+Terminal B (another new shell, in `lab/00-baseline/`):
 ```
 cd frontend && npm install && npm run dev
 ```
@@ -54,14 +60,34 @@ Open `http://localhost:5173`. Add a todo. Delete it.
 **Checkpoint:** in OBSERVATIONS.md — did it work first try? If not, how many follow-up prompts did it take to fix?
 
 ### Step 4 — Initialize git and commit
+
+First write a `.gitignore` so build artifacts (`target/`, `node_modules/`) don't get committed:
+```
+cat > .gitignore <<'EOF'
+# Rust
+target/
+
+# Node
+node_modules/
+dist/
+
+# macOS
+.DS_Store
+EOF
+```
+
+Then init + commit:
 ```
 git init
 git add -A
+git status        # sanity check: no target/, no node_modules/
 git commit -m "baseline todo app"
 git log --oneline
 ```
 
 **Checkpoint:** paste the `git log --oneline` output (one line) in OBSERVATIONS.md. This commit hash is the **starting state** every mode dir will inherit.
+
+> The `.gitignore` rides along when Step 6 copies this dir into the five mode dirs, so each of `lab/0N-*/app/` inherits it automatically — no need to recreate it five times.
 
 ### Step 4b — Locate your Claude session transcript on disk
 Now that you've completed a real plain-`claude` build, your conversation has been persisted. Find it:
