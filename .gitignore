@@ -8,6 +8,10 @@ lab/00-baseline/backend/
 lab/00-baseline/frontend/
 lab/00-baseline/HOW-TO-RUN.md
 lab/00-baseline/.git/
+lab/00-baseline/.gitignore
+
+# Claude Code's local config / session data — never commit.
+.claude/
 
 # Common build artifacts (in case the baseline app is built at the parent level)
 target/

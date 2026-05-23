@@ -108,6 +108,7 @@ head -1 ~/.claude/projects/*$ENCODED*/<one-of-them>.jsonl | jq . 2>/dev/null | h
 - The encoded-cwd directory name (paste it — confirms the slashes-to-dashes convention)
 - Output of `ls -lt` showing newest JSONLs (should include your build session)
 - A 10-15 line excerpt from the JSONL (first message or two) — just so you've laid eyes on the format
+- **The `sessionId` field from any line** + the JSONL's **filename** (without `.jsonl`). They should be the same UUID. *The filename is the session id.* That's how Claude Code finds and resumes conversations — and how subagents/worktrees/agent-view rows each get their own file: they're given their own session id.
 
 This file location is referenced by [../ON-DISK.md](../ON-DISK.md) for every mode that follows.
 
